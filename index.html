@@ -45,7 +45,7 @@
       <div class="flex flex-wrap items-center gap-3">
         <div id="status-badge" class="px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center gap-2 text-xs font-medium text-amber-400">
           <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="status-text">MENUNGGU ESP32 • Mode Standby</span>
+          <span id="status-text">MENUNGGU ESP32 • Belum Ada Data</span>
         </div>
 
         <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-1.5">
@@ -62,7 +62,7 @@
       </div>
     </header>
 
-    <!-- 5 KARTU METRIK UTAMA -->
+    <!-- 5 KARTU METRIK UTAMA (KOSONG AWAL) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
       <!-- Kelembaban Tanah -->
       <div class="card-surface rounded-2xl p-4 flex flex-col justify-between">
@@ -71,9 +71,9 @@
           <span class="text-cyan-400">💧</span>
         </div>
         <div class="my-2">
-          <span id="val-soil" class="text-3xl font-bold text-white">64%</span>
+          <span id="val-soil" class="text-3xl font-bold text-slate-500">--%</span>
         </div>
-        <p id="sub-soil" class="text-xs text-cyan-400">Optimal • Batas 40–75%</p>
+        <p id="sub-soil" class="text-xs text-slate-500">Menunggu pembacaan sensor...</p>
       </div>
 
       <!-- Tinggi Tanaman -->
@@ -83,9 +83,9 @@
           <span class="text-emerald-400">🌱</span>
         </div>
         <div class="my-2">
-          <span id="val-height" class="text-3xl font-bold text-white">24.5 cm</span>
+          <span id="val-height" class="text-3xl font-bold text-slate-500">-- cm</span>
         </div>
-        <p id="sub-height" class="text-xs text-emerald-400">Gantry 50 cm • Terkalibrasi</p>
+        <p id="sub-height" class="text-xs text-slate-500">Menunggu pembacaan sensor...</p>
       </div>
 
       <!-- Suhu Lingkungan -->
@@ -95,9 +95,9 @@
           <span class="text-amber-400">🌡️</span>
         </div>
         <div class="my-2">
-          <span id="val-temp" class="text-3xl font-bold text-white">27.8 °C</span>
+          <span id="val-temp" class="text-3xl font-bold text-slate-500">-- °C</span>
         </div>
-        <p id="sub-temp" class="text-xs text-cyan-400">Normal • Aman bagi tanaman</p>
+        <p id="sub-temp" class="text-xs text-slate-500">Menunggu pembacaan sensor...</p>
       </div>
 
       <!-- Kelembaban Udara -->
@@ -107,21 +107,21 @@
           <span class="text-sky-400">☁️</span>
         </div>
         <div class="my-2">
-          <span id="val-hum" class="text-3xl font-bold text-white">68%</span>
+          <span id="val-hum" class="text-3xl font-bold text-slate-500">--%</span>
         </div>
-        <p id="sub-hum" class="text-xs text-cyan-400">Ideal • Transpirasi Stabil</p>
+        <p id="sub-hum" class="text-xs text-slate-500">Menunggu pembacaan sensor...</p>
       </div>
 
       <!-- VPD & Irigasi Adaptif -->
-      <div class="card-surface rounded-2xl p-4 flex flex-col justify-between border-cyan-500/30">
+      <div class="card-surface rounded-2xl p-4 flex flex-col justify-between border-cyan-500/20">
         <div class="flex items-center justify-between text-slate-400 text-xs font-medium">
           <span>VPD & Irigasi Adaptif</span>
           <span class="text-purple-400">⚡</span>
         </div>
         <div class="my-2">
-          <span id="val-vpd" class="text-3xl font-bold text-white">1.19 kPa</span>
+          <span id="val-vpd" class="text-3xl font-bold text-slate-500">-- kPa</span>
         </div>
-        <p id="sub-vpd" class="text-xs text-emerald-400">Transpirasi Optimal (Durasi 1.0x)</p>
+        <p id="sub-vpd" class="text-xs text-slate-500">Menunggu data suhu & kelembaban...</p>
       </div>
     </section>
 
@@ -130,7 +130,7 @@
       <div class="card-surface rounded-2xl p-5 lg:col-span-2 flex flex-col justify-between">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-sm md:text-base font-semibold text-white">Grafik Tren Kelembaban Tanah & Tinggi Tanaman</h2>
-          <span class="text-xs text-slate-400">Dual-Axis Real-Time</span>
+          <span id="chart-subtitle" class="text-xs text-slate-500">Menunggu data masuk...</span>
         </div>
         <div class="relative h-64 w-full">
           <canvas id="trendChart"></canvas>
@@ -144,9 +144,9 @@
           <div class="subcard-surface rounded-xl p-4 text-center mb-4">
             <div class="inline-block px-4 py-1.5 rounded-lg bg-slate-800 border border-slate-700 mb-2">
               <span class="text-sm font-bold tracking-wide text-slate-300">POMPA: </span>
-              <span id="pump-status-text" class="text-sm font-bold text-rose-400">MATI</span>
+              <span id="pump-status-text" class="text-sm font-bold text-slate-400">--</span>
             </div>
-            <p class="text-xs text-slate-400">Mode Aktif: <span id="mode-status-text" class="text-cyan-400 font-semibold">OTOMATIS (SENSOR)</span></p>
+            <p class="text-xs text-slate-400">Mode Aktif: <span id="mode-status-text" class="text-slate-300 font-semibold">STANDBY</span></p>
           </div>
 
           <div class="space-y-2.5">
@@ -162,331 +162,4 @@
           </div>
         </div>
 
-        <!-- Kalibrasi Ambang Batas ke ESP32 -->
-        <div class="mt-5 pt-4 border-t border-slate-800 space-y-2.5">
-          <p class="text-xs font-semibold text-slate-300">Kalibrasi Parameter ESP32</p>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div>
-              <label class="text-slate-400 block mb-1">Siram Jika &lt; (%)</label>
-              <input id="inp-min-soil" type="number" value="40" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-            </div>
-            <div>
-              <label class="text-slate-400 block mb-1">Stop Jika &ge; (%)</label>
-              <input id="inp-max-soil" type="number" value="75" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-            </div>
-            <div>
-              <label class="text-slate-400 block mb-1">Tinggi Gantry (cm)</label>
-              <input id="inp-gantry" type="number" value="50" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-            </div>
-            <div>
-              <label class="text-slate-400 block mb-1">Tinggi Pot (cm)</label>
-              <input id="inp-pot" type="number" value="15" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white">
-            </div>
-          </div>
-          <button onclick="saveConfig()" class="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-medium text-cyan-300 transition">
-            Simpan & Sinkronkan ke ESP32
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- DECISION SUPPORT SYSTEM (DSS) & PERINGATAN DINI HAMA -->
-    <section class="card-surface rounded-2xl p-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-        <h2 class="text-sm md:text-base font-semibold text-white">Rekomendasi Agronomi, Pemupukan & Peringatan Dini Hama (DSS)</h2>
-        <span class="text-xs text-slate-400">Analisis Iklim Mikro Otomatis</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Fase Pertumbuhan -->
-        <div class="subcard-surface rounded-xl p-4">
-          <p class="text-xs text-slate-400 mb-2">Fase Pertumbuhan</p>
-          <p id="dss-phase" class="text-sm font-bold text-white">Fase Vegetatif Lanjut</p>
-          <p id="dss-phase-desc" class="text-xs text-slate-400 mt-1">Tinggi 15–30 cm</p>
-        </div>
-
-        <!-- Rekomendasi Pupuk -->
-        <div class="subcard-surface rounded-xl p-4">
-          <p class="text-xs text-slate-400 mb-2">Rekomendasi Pupuk</p>
-          <p id="dss-fert" class="text-sm font-bold text-white">NPK Seimbang (16-16-16)</p>
-          <p id="dss-fert-desc" class="text-xs text-slate-400 mt-1">Dosis: 5–10 gram/pot (larutan 2g/L)</p>
-        </div>
-
-        <!-- Status Keamanan Aplikasi -->
-        <div class="subcard-surface rounded-xl p-4">
-          <p class="text-xs text-slate-400 mb-2">Status Keamanan Aplikasi</p>
-          <span id="dss-safety-badge" class="inline-block px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-            AMAN UNTUK PEMUPUKAN
-          </span>
-          <p id="dss-safety-desc" class="text-xs text-slate-400 mt-2">Tanah lembab & suhu sejuk (stomata terbuka)</p>
-        </div>
-
-        <!-- Peringatan Dini Risiko Hama (Iklim Mikro) -->
-        <div class="subcard-surface rounded-xl p-4 border-amber-500/20">
-          <p class="text-xs text-slate-400 mb-2">Deteksi Risiko Hama (Iklim Mikro)</p>
-          <span id="dss-pest-badge" class="inline-block px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-            RISIKO RENDAH (AMAN)
-          </span>
-          <p id="dss-pest-desc" class="text-xs text-slate-400 mt-2">Tidak terdeteksi kondisi pemicu siput maupun tungau.</p>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- INTEGRASI FIREBASE & LOGIKA DASHBOARD -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBfk5P5cc9xlkQBqPKX0zi5CZYzqPhgRhc",
-      authDomain: "precision-farming-cfae8.firebaseapp.com",
-      databaseURL: "https://precision-farming-cfae8-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "precision-farming-cfae8",
-      storageBucket: "precision-farming-cfae8.firebasestorage.app",
-      messagingSenderId: "754003399472",
-      appId: "1:754003399472:web:7ca311238bb04b437beef5",
-      measurementId: "G-T2WBX39S6S"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
-
-    let historyLogs = [];
-    let lastSyncMs = 0;
-
-    // Inisialisasi Grafik Chart.js Dual-Axis
-    const ctx = document.getElementById('trendChart').getContext('2d');
-    const trendChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00'],
-        datasets: [
-          {
-            label: 'Kelembaban Tanah (%)',
-            data: [67, 65, 55, 72, 60, 65, 64],
-            borderColor: '#38bdf8',
-            backgroundColor: 'rgba(56, 189, 248, 0.12)',
-            tension: 0.4,
-            fill: true,
-            yAxisID: 'y'
-          },
-          {
-            label: 'Tinggi Tanaman (cm)',
-            data: [24.0, 24.1, 24.1, 24.2, 24.3, 24.4, 24.5],
-            borderColor: '#10b981',
-            backgroundColor: 'rgba(16, 185, 129, 0.10)',
-            tension: 0.4,
-            fill: true,
-            yAxisID: 'y1'
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        interaction: { mode: 'index', intersect: false },
-        plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-        scales: {
-          x: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8', font: { size: 11 } } },
-          y: { type: 'linear', position: 'left', min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { color: '#38bdf8' } },
-          y1: { type: 'linear', position: 'right', min: 0, max: 45, grid: { drawOnChartArea: false }, ticks: { color: '#10b981' } }
-        }
-      }
-    });
-
-    function updateDashboardUI(soil, height, temp, hum, pumpOn) {
-      document.getElementById('val-soil').textContent = `${soil}%`;
-      document.getElementById('val-height').textContent = `${height.toFixed(1)} cm`;
-      document.getElementById('val-temp').textContent = `${temp.toFixed(1)} °C`;
-      document.getElementById('val-hum').textContent = `${hum}%`;
-
-      const minSoil = Number(document.getElementById('inp-min-soil').value) || 40;
-      const maxSoil = Number(document.getElementById('inp-max-soil').value) || 75;
-      const subSoil = document.getElementById('sub-soil');
-      if (soil < minSoil) {
-        subSoil.textContent = `Kering • Perlu Siram (< ${minSoil}%)`;
-        subSoil.className = 'text-xs text-rose-400';
-      } else if (soil > maxSoil) {
-        subSoil.textContent = `Basah Tinggi (> ${maxSoil}%)`;
-        subSoil.className = 'text-xs text-amber-400';
-      } else {
-        subSoil.textContent = `Optimal • Batas ${minSoil}–${maxSoil}%`;
-        subSoil.className = 'text-xs text-cyan-400';
-      }
-
-      const pumpText = document.getElementById('pump-status-text');
-      pumpText.textContent = pumpOn ? 'MENYALA' : 'MATI';
-      pumpText.className = pumpOn ? 'text-sm font-bold text-emerald-400' : 'text-sm font-bold text-rose-400';
-
-      // Kalkulasi VPD (Vapor Pressure Deficit)
-      const svp = 0.61078 * Math.exp((17.27 * temp) / (temp + 237.3));
-      const avp = svp * (hum / 100);
-      const vpd = Math.max(0, svp - avp);
-      document.getElementById('val-vpd').textContent = `${vpd.toFixed(2)} kPa`;
-
-      const subVpd = document.getElementById('sub-vpd');
-      if (vpd > 1.5) {
-        subVpd.textContent = 'Transpirasi Tinggi (Durasi Siram 1.3x)';
-        subVpd.className = 'text-xs text-amber-400';
-      } else if (vpd < 0.5) {
-        subVpd.textContent = 'Transpirasi Rendah (Durasi Siram 0.8x)';
-        subVpd.className = 'text-xs text-sky-400';
-      } else {
-        subVpd.textContent = 'Transpirasi Optimal (Durasi Siram 1.0x)';
-        subVpd.className = 'text-xs text-emerald-400';
-      }
-
-      // Fase Pertumbuhan & Rekomendasi Pupuk
-      if (height < 15) {
-        document.getElementById('dss-phase').textContent = 'Fase Vegetatif Awal';
-        document.getElementById('dss-phase-desc').textContent = 'Tinggi < 15 cm (Fokus perakaran)';
-        document.getElementById('dss-fert').textContent = 'NPK Tinggi Nitrogen (25-7-7)';
-        document.getElementById('dss-fert-desc').textContent = 'Dosis: 3–5 gram/pot (larutan 1.5g/L)';
-      } else if (height <= 30) {
-        document.getElementById('dss-phase').textContent = 'Fase Vegetatif Lanjut';
-        document.getElementById('dss-phase-desc').textContent = 'Tinggi 15–30 cm';
-        document.getElementById('dss-fert').textContent = 'NPK Seimbang (16-16-16)';
-        document.getElementById('dss-fert-desc').textContent = 'Dosis: 5–10 gram/pot (larutan 2g/L)';
-      } else {
-        document.getElementById('dss-phase').textContent = 'Fase Generatif / Berbunga';
-        document.getElementById('dss-phase-desc').textContent = 'Tinggi > 30 cm';
-        document.getElementById('dss-fert').textContent = 'NPK Tinggi Kalium (15-9-20)';
-        document.getElementById('dss-fert-desc').textContent = 'Dosis: 10–15 gram/pot (larutan 2.5g/L)';
-      }
-
-      // Evaluasi Keamanan Pemupukan
-      const safeBadge = document.getElementById('dss-safety-badge');
-      const safeDesc = document.getElementById('dss-safety-desc');
-      if (soil >= 45 && soil <= 78 && temp >= 20 && temp <= 31) {
-        safeBadge.textContent = 'AMAN UNTUK PEMUPUKAN';
-        safeBadge.className = 'inline-block px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold';
-        safeDesc.textContent = `Tanah lembab ${soil}% & suhu ${temp}°C (stomata terbuka)`;
-      } else {
-        safeBadge.textContent = 'TUNDA PEMUPUKAN';
-        safeBadge.className = 'inline-block px-2.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold';
-        safeDesc.textContent = soil < 45 ? 'Media terlalu kering, siram air terlebih dahulu.' : 'Suhu/kelembaban ekstrem, risiko stres tanaman.';
-      }
-
-      // Prediksi Risiko Hama Berbasis Iklim Mikro (Siput vs Tungau)
-      const pestBadge = document.getElementById('dss-pest-badge');
-      const pestDesc = document.getElementById('dss-pest-desc');
-      if (soil > 75 && temp >= 18 && temp <= 26) {
-        pestBadge.textContent = 'WASPADA RISIKO SIPUT & JAMUR';
-        pestBadge.className = 'inline-block px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold';
-        pestDesc.textContent = 'Media sangat lembab & sejuk. Tabur abu/kapur tipis di pangkal batang.';
-      } else if (temp > 32 && hum < 50) {
-        pestBadge.textContent = 'WASPADA TUNGAU & KUTU KEBUL';
-        pestBadge.className = 'inline-block px-2.5 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold';
-        pestDesc.textContent = 'Udara panas & kering memicu tungau. Semprot kabut air di bawah daun.';
-      } else {
-        pestBadge.textContent = 'RISIKO RENDAH (AMAN)';
-        pestBadge.className = 'inline-block px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold';
-        pestDesc.textContent = 'Iklim mikro stabil, tidak memicu ledakan hama.';
-      }
-    }
-
-    // Listener Real-Time ke Node /sensor Firebase
-    onValue(ref(db, 'sensor'), (snapshot) => {
-      const data = snapshot.val();
-      if (!data) return;
-
-      lastSyncMs = Date.now();
-      updateDashboardUI(
-        data.soil ?? 64,
-        data.height ?? 24.5,
-        data.temp ?? 27.8,
-        data.hum ?? 68,
-        data.pump_on ?? false
-      );
-
-      const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      const badge = document.getElementById('status-badge');
-      const dot = document.getElementById('status-dot');
-      badge.className = 'px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-2 text-xs font-medium text-emerald-400';
-      dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-      document.getElementById('status-text').textContent = `ONLINE • Terakhir Sinkron: ${nowTime} WIB`;
-
-      historyLogs.push({ waktu: nowTime, soil: data.soil, height: data.height, temp: data.temp, hum: data.hum });
-    });
-
-    // Deteksi Otomatis Jika ESP32 Terputus > 20 Detik
-    setInterval(() => {
-      if (lastSyncMs > 0 && Date.now() - lastSyncMs > 20000) {
-        const badge = document.getElementById('status-badge');
-        const dot = document.getElementById('status-dot');
-        badge.className = 'px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 flex items-center gap-2 text-xs font-medium text-rose-400';
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
-        document.getElementById('status-text').textContent = 'OFFLINE • Koneksi ESP32 Terputus';
-      }
-    }, 5000);
-
-    // Listener Status Kontrol dari /kontrol
-    onValue(ref(db, 'kontrol'), (snapshot) => {
-      const ctrl = snapshot.val();
-      if (!ctrl) return;
-      document.getElementById('mode-status-text').textContent =
-        ctrl.mode === 'AUTO' ? 'OTOMATIS (SENSOR)' : (ctrl.manual_state ? 'MANUAL (NYALA)' : 'MANUAL (MATI)');
-    });
-
-    // Listener Konfigurasi Tersimpan dari /konfigurasi
-    onValue(ref(db, 'konfigurasi'), (snapshot) => {
-      const cfg = snapshot.val();
-      if (!cfg) return;
-      if (cfg.min_soil !== undefined) document.getElementById('inp-min-soil').value = cfg.min_soil;
-      if (cfg.max_soil !== undefined) document.getElementById('inp-max-soil').value = cfg.max_soil;
-      if (cfg.gantry_height !== undefined) document.getElementById('inp-gantry').value = cfg.gantry_height;
-      if (cfg.pot_height !== undefined) document.getElementById('inp-pot').value = cfg.pot_height;
-    });
-
-    // Listener Riwayat Grafik dari /riwayat
-    onValue(ref(db, 'riwayat'), (snapshot) => {
-      const logs = snapshot.val();
-      if (!logs) return;
-      const entries = Object.values(logs).slice(-12);
-      if (entries.length > 0) {
-        trendChart.data.labels = entries.map(e => {
-          if (!e.timestamp) return '-';
-          return new Date(e.timestamp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-        });
-        trendChart.data.datasets[0].data = entries.map(e => e.soil ?? 0);
-        trendChart.data.datasets[1].data = entries.map(e => e.height ?? 0);
-        trendChart.update();
-      }
-    });
-
-    // Kirim Perintah Tombol ke Firebase
-    window.sendControl = (mode, manualState) => {
-      set(ref(db, 'kontrol'), { mode: mode, manual_state: manualState });
-    };
-
-    // Simpan Kalibrasi Parameter ke Firebase
-    window.saveConfig = () => {
-      update(ref(db, 'konfigurasi'), {
-        min_soil: Number(document.getElementById('inp-min-soil').value),
-        max_soil: Number(document.getElementById('inp-max-soil').value),
-        gantry_height: Number(document.getElementById('inp-gantry').value),
-        pot_height: Number(document.getElementById('inp-pot').value)
-      });
-      alert('Parameter kalibrasi berhasil dikirim ke ESP32!');
-    };
-
-    // Ekspor Log Sesi ke File CSV
-    window.exportCSV = () => {
-      if (historyLogs.length === 0) {
-        alert('Belum ada data masuk dari ESP32 pada sesi ini.');
-        return;
-      }
-      let csv = 'Waktu,Kelembaban_Tanah_Persen,Tinggi_Tanaman_cm,Suhu_C,Kelembaban_Udara_Persen\n';
-      historyLogs.forEach(r => { csv += `${r.waktu},${r.soil},${r.height},${r.temp},${r.hum}\n`; });
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'laporan_precision_project.csv';
-      a.click();
-    };
-  </script>
-</body>
-</html>
+        <!-- Kalibrasi Amb
