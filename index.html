@@ -545,20 +545,31 @@
         });
     };
 
-    // Ekspor Log Sesi ke File CSV
+    // Ekspor Log Sesi ke File CSV (Format Excel Indonesia: pemisah ;)
     window.exportCSV = () => {
       if (historyLogs.length === 0) {
         alert('Belum ada data masuk dari ESP32 pada sesi ini.');
         return;
       }
-      let csv = 'Waktu,Kelembaban_Tanah_Persen,Tinggi_Tanaman_cm,Suhu_C,Kelembaban_Udara_Persen\n';
-      historyLogs.forEach(r => { csv += `${r.waktu},${r.soil},${r.height},${r.temp},${r.hum}\n`; });
-      const blob = new Blob([csv], { type: 'text/csv' });
+      const sep = ';';
+      let csv = '\uFEFF'; // UTF-8 BOM agar Excel membaca teks dengan benar
+      csv += ['Waktu', 'Kelembaban_Tanah_Persen', 'Tinggi_Tanaman_cm', 'Suhu_C', 'Kelembaban_Udara_Persen'].join(sep) + '\r\n';
+
+      historyLogs.forEach(r => {
+        const tinggi = Number(r.height).toFixed(1).replace('.', ',');
+        const suhu = Number(r.temp).toFixed(1).replace('.', ',');
+        csv += [r.waktu, r.soil, tinggi, suhu, r.hum].join(sep) + '\r\n';
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = 'laporan_precision_project.csv';
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
   </script>
 </body>
